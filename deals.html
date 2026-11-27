@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holiday Deals & Gift Guides — Moonlit Mari</title>
+<meta name="description" content="Moonlit Mari's holiday deals tracker and gift guides for cosplayers and crafters — fabric, foam, tools, con-ready beauty and stocking stuffers under $30.">
+<meta name="theme-color" content="#FDF8FF">
+<meta property="og:title" content="Holiday Deals & Gift Guides — Moonlit Mari">
+<meta property="og:description" content="Deals so sweet you can taste them — a live tracker of cosplay and craft sales plus gift guides for every stardust on your list.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moonlit Mari">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="%23A59EF6"/></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@500;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--lilac:#D8A7FF;--blush:#FFC8EA;--periwinkle:#A59EF6;--apricot:#FFD6A0;--peach:#FFBA85;--rose-dusk:#F9C5D1;--moonbeam:#C5DEFF;--pale-lav:#E8E0FF;--ghost:#F5F0FF;--mauve:#D4C8E8;--indigo:#3D2B6B;--deep-indigo:#2a1d4d;--cream:#FDF8FF}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--indigo);overflow-x:hidden;cursor:none}
+.cursor{width:28px;height:28px;position:fixed;pointer-events:none;z-index:9999;left:0;top:0;will-change:transform}
+.cursor-trail{width:40px;height:40px;border:1px solid rgba(165,158,246,0.3);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;left:0;top:0;opacity:0.45;will-change:transform}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(253,248,255,0.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(165,158,246,0.18)}
+.nav-logo{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--indigo);text-decoration:none}
+.nav-logo span{color:var(--periwinkle)}
+.nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center}
+.nav-links a{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--indigo);text-decoration:none;opacity:0.6;transition:opacity 0.2s}
+.nav-links a:hover,.nav-links a.active{opacity:1}
+.nav-cta{border:1px solid var(--periwinkle);padding:0.45rem 1.1rem;border-radius:99px;opacity:1!important;transition:background 0.2s,color 0.2s!important}
+.nav-cta:hover{background:var(--periwinkle)!important;color:white!important}
+.orb{position:absolute;border-radius:50%;filter:blur(30px);pointer-events:none}
+.orb-1{width:350px;height:350px;background:rgba(216,167,255,0.3);top:-80px;right:5%}
+.orb-2{width:200px;height:200px;background:rgba(255,200,234,0.35);bottom:-40px;left:10%}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}
+
+/* HERO */
+.page-hero{padding:8rem 5rem 4rem;background:linear-gradient(135deg,#F5F0FF,#EDE5FF 40%,#FFE8F5 100%);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem;align-items:center}
+.hero-sparkles{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(165,158,246,.85) 1px,transparent 1.6px),radial-gradient(circle,rgba(216,167,255,.75) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,200,234,.7) 1px,transparent 1.6px);background-size:230px 230px,340px 340px,280px 280px;background-position:30px 60px,140px 210px,80px 120px;opacity:.45;animation:sparkleFade 4.5s ease-in-out infinite alternate}
+@keyframes sparkleFade{from{opacity:.22}to{opacity:.55}}
+.hero-text,.hero-visual{position:relative;z-index:2}
+.page-eyebrow{font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--periwinkle);margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem}
+.page-eyebrow::before{content:'';width:28px;height:1px;background:var(--periwinkle);display:inline-block}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:300;line-height:1.05;color:var(--deep-indigo);margin-bottom:1rem;text-wrap:balance}
+.page-title em{font-style:italic;color:var(--periwinkle)}
+.page-sub{font-size:0.95rem;line-height:1.8;color:var(--indigo);opacity:0.7;max-width:560px}
+.checked{display:inline-block;margin-top:1.2rem;font-size:0.72rem;letter-spacing:0.08em;color:var(--indigo);opacity:0.6}
+.disclosure{background:rgba(165,158,246,0.1);border:1px solid rgba(165,158,246,0.25);border-radius:12px;padding:0.9rem 1.2rem;margin-top:1.2rem;font-size:0.78rem;line-height:1.6;color:var(--indigo);max-width:560px;display:flex;gap:0.7rem}
+.hero-card{background:var(--deep-indigo);color:white;border-radius:24px;padding:1.6rem 1.8rem;box-shadow:0 24px 60px rgba(61,43,107,0.25);overflow:hidden}
+.hero-card::after{content:'✦';position:absolute;top:-1.5rem;right:1rem;font-size:7rem;opacity:0.07;font-family:'Cormorant Garamond',serif}
+.hero-visual{display:grid;grid-template-columns:minmax(0,1fr);justify-items:end;padding-bottom:1rem}
+.hero-photo{position:relative;width:min(100%,400px);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(61,43,107,0.18);transform:rotate(1.5deg)}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.photo-badge{position:absolute;top:1rem;right:1rem;background:rgba(253,248,255,0.92);color:var(--deep-indigo);font-size:0.7rem;font-weight:600;letter-spacing:0.06em;padding:0.4rem 0.85rem;border-radius:99px}
+.hero-card{position:relative;width:min(100%,380px);margin-top:-7rem;margin-right:110px;justify-self:end}
+@media(max-width:1000px){
+.page-hero{grid-template-columns:minmax(0,1fr) clamp(112px,31vw,250px)!important;column-gap:1.1rem!important;row-gap:0!important;align-items:start!important}
+.hero-text,.hero-visual{display:contents}
+.hero-text>*,.hero-visual>*{position:relative;z-index:2}
+.page-eyebrow{grid-column:1/-1;grid-row:1}
+.page-title{grid-column:1;grid-row:2;align-self:center;font-size:clamp(2.1rem,9.5vw,3.6rem)}
+.hero-photo{grid-column:2;grid-row:2;align-self:center;width:100%;transform:rotate(3deg);border-radius:16px;margin:0}
+.photo-badge{top:.5rem;right:.5rem;font-size:.55rem;padding:.28rem .6rem}
+.page-sub,.disclosure,.checked{grid-column:1/-1}
+.page-sub{margin-top:1.2rem}
+@media(max-width:500px){.photo-badge{display:none}}
+.hero-card{grid-column:1/-1;margin:2rem 0 0;width:100%;justify-self:stretch}
+}
+.hc-label{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--lilac);margin-bottom:1rem}
+.hc-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:0.8rem 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+.hc-row:last-child{border-bottom:none}
+.hc-store{font-family:'Cormorant Garamond',serif;font-size:1.25rem}
+.hc-deal{font-size:0.78rem;color:rgba(255,255,255,0.6)}
+.hc-time{font-size:0.8rem;font-weight:600;color:var(--blush);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* TABS */
+.tab-nav{background:white;border-bottom:1px solid rgba(165,158,246,0.15);padding:0 5rem;display:flex;position:sticky;top:72px;z-index:50;overflow-x:auto}
+.tab-btn{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;padding:1.1rem 1.4rem;border:none;background:transparent;color:var(--indigo);opacity:0.5;cursor:none;transition:all 0.2s;border-bottom:2px solid transparent;white-space:nowrap;font-family:'Jost',sans-serif;min-height:44px}
+.tab-btn:hover{opacity:0.85}
+.tab-btn.active{opacity:1;border-bottom-color:var(--periwinkle)}
+.panel{padding:4rem 5rem 5rem;display:none}
+.panel.active{display:block}
+.section-tag{font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--periwinkle);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.6rem}
+.section-tag::before{content:'';width:20px;height:1px;background:var(--periwinkle);display:inline-block}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:300;color:var(--deep-indigo);margin-bottom:0.8rem}
+.section-title em{font-style:italic;color:var(--periwinkle)}
+.section-intro{max-width:660px;margin-bottom:2rem}
+.section-intro p{font-size:0.9rem;line-height:1.8;color:#4a3d6b}
+
+
+/* MACHINE PRICE CHECK */
+.cmp-group{margin-bottom:3rem}
+.cmp-group h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.7rem;color:var(--deep-indigo);margin-bottom:0.3rem}
+.cmp-group>p{font-size:0.85rem;color:#4a3d6b;margin-bottom:1.2rem;max-width:640px;line-height:1.7}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1rem}
+.cmp-card{background:white;border:1px solid rgba(165,158,246,0.18);border-radius:18px;padding:1.4rem;display:flex;flex-direction:column;gap:0.7rem}
+.cmp-brand{font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--periwinkle);font-weight:600}
+.cmp-card h4{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.35rem;color:var(--deep-indigo);line-height:1.2}
+.cmp-why{font-size:0.8rem;line-height:1.6;color:#4a3d6b}
+.cmp-rows{list-style:none;display:flex;flex-direction:column;gap:0.4rem;margin-top:0.2rem}
+.cmp-row a{display:flex;justify-content:space-between;align-items:center;gap:0.8rem;padding:0.6rem 0.8rem;border-radius:12px;background:var(--ghost);text-decoration:none;color:var(--deep-indigo);transition:background 0.2s;min-height:44px}
+.cmp-row a:hover{background:var(--pale-lav)}
+.cmp-row.best a{background:linear-gradient(90deg,#F3E6FF,#FFE8F5);box-shadow:inset 0 0 0 1.5px var(--lilac)}
+.cmp-store{font-size:0.82rem;font-weight:600;display:block}
+.cmp-note{font-size:0.68rem;color:#6b5e8a;display:block;margin-top:2px;line-height:1.4}
+.cmp-price{font-size:0.95rem;font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.cmp-price.muted{font-size:0.7rem;font-weight:600;color:#7a4200;background:#FFF0D6;padding:0.25rem 0.6rem;border-radius:99px}
+.cmp-best{display:block;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:#8a3fb8;font-weight:700}
+.cmp-sum{font-size:0.74rem;color:#4a3d6b;border-top:1px dashed rgba(165,158,246,0.35);padding-top:0.6rem;margin-top:auto}
+.cmp-sum strong{color:var(--deep-indigo)}
+.cmp-extra{font-size:0.74rem;background:var(--deep-indigo);color:white;border-radius:12px;padding:0.7rem 0.9rem;line-height:1.5}
+.cmp-extra a{color:var(--blush)}
+.cmp-foot{font-size:0.78rem;color:#6b5e8a;line-height:1.7;max-width:720px}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:0.55rem;margin-bottom:2rem}
+.chip{font:600 0.72rem/1 'Jost',sans-serif;letter-spacing:0.04em;color:var(--indigo);background:white;border:1px solid rgba(165,158,246,0.3);border-radius:99px;padding:0.6rem 1rem;cursor:pointer;transition:all 0.2s;min-height:38px}
+.chip span{font-size:0.65rem;opacity:0.6;margin-left:3px}
+.chip:hover{border-color:var(--periwinkle)}
+.chip[aria-pressed="true"]{background:var(--periwinkle);color:white;border-color:var(--periwinkle)}
+
+/* DEAL CARDS */
+.deal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1rem}
+.deal{background:white;border:1px solid rgba(165,158,246,0.18);border-radius:18px;padding:1.4rem;display:flex;flex-direction:column;gap:0.65rem;position:relative;transition:transform 0.25s,box-shadow 0.25s}
+.deal:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(61,43,107,0.12)}
+.deal.perk{background:var(--ghost)}
+.deal.ended{opacity:0.45}
+.deal-top{display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap}
+.deal-cat{font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--periwinkle);font-weight:600}
+.badge{font-size:0.66rem;font-weight:600;padding:0.25rem 0.7rem;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.b-soon{background:linear-gradient(90deg,var(--blush),var(--apricot));color:var(--deep-indigo)}
+.b-open{background:var(--pale-lav);color:var(--indigo)}
+.b-ended{background:#eee;color:#666}
+.b-check{background:#FFF0D6;color:#7a4200}
+.b-perk{background:var(--moonbeam);color:var(--deep-indigo)}
+.deal-store{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--deep-indigo);line-height:1.1}
+.deal-head{font-size:1rem;font-weight:500;color:var(--indigo)}
+.deal-note{font-size:0.8rem;line-height:1.6;color:#5a4d7a;flex-grow:1}
+.deal-actions{display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-top:0.3rem}
+.code{font:600 0.75rem 'Jost',sans-serif;letter-spacing:0.08em;border:1px dashed var(--periwinkle);background:var(--ghost);color:var(--deep-indigo);padding:0.5rem 0.8rem;border-radius:99px;cursor:pointer;min-height:36px}
+.code:hover{background:var(--pale-lav)}
+.btn{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;color:white;background:var(--periwinkle);text-decoration:none;padding:0.6rem 1rem;border-radius:99px;transition:background 0.2s;min-height:36px;display:inline-flex;align-items:center}
+.btn:hover{background:var(--indigo)}
+.empty{grid-column:1/-1;text-align:center;padding:3rem;opacity:0.6;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem}
+
+/* GIFT CARDS */
+.hero-pick{background:linear-gradient(135deg,var(--deep-indigo) 0%,#4a1580 50%,#2a1d4d 100%);border-radius:20px;padding:2rem 2.4rem;color:white;margin-bottom:2rem;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center}
+.hero-pick .hp-tag{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--lilac);margin-bottom:0.4rem}
+.hero-pick h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.7rem;margin-bottom:0.5rem}
+.hero-pick p{font-size:0.86rem;line-height:1.7;color:rgba(255,255,255,0.72);max-width:620px}
+.hero-pick .price{font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:var(--blush);white-space:nowrap}
+.hero-pick .btn{background:var(--lilac);color:var(--deep-indigo);margin-top:1rem}
+.hero-pick .btn:hover{background:white}
+.gift-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0.9rem}
+.gift{position:relative;background:white;border:1px solid rgba(165,158,246,0.15);border-radius:16px;padding:1.3rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:0.55rem;transition:transform 0.25s,box-shadow 0.25s}
+.gift::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;border-radius:16px 16px 0 0;background:var(--c)}
+.gift:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(61,43,107,0.12)}
+.gift-shop{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--periwinkle);font-weight:600}
+.gift-name{font-size:0.95rem;font-weight:500;color:var(--indigo);line-height:1.35}
+.gift-price{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--deep-indigo);white-space:nowrap}
+.gift-why{font-size:0.78rem;line-height:1.6;color:#5a4d7a;flex-grow:1}
+.gift .btn{align-self:flex-start}
+.subhead{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--deep-indigo);margin:2.5rem 0 1rem}
+.subhead em{font-style:italic;color:var(--periwinkle)}
+.total{margin-top:2rem;background:var(--ghost);border:1px solid rgba(165,158,246,0.2);border-radius:16px;padding:1.3rem 1.5rem;font-size:0.88rem;line-height:1.7}
+.total strong{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--deep-indigo)}
+.fine{margin-top:2.5rem;font-size:0.75rem;color:var(--indigo);opacity:0.6;line-height:1.7;max-width:720px}
+
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translate(-50%,20px);background:var(--deep-indigo);color:white;font-size:0.8rem;padding:0.7rem 1.2rem;border-radius:99px;opacity:0;transition:all 0.25s;z-index:300;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{background:var(--deep-indigo);color:white;padding:3rem 5rem 2rem}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:0.75rem;color:rgba(255,255,255,0.25);padding-top:2rem;border-top:1px solid rgba(255,255,255,0.08)}
+.footer-logo{font-family:'Dancing Script',cursive;font-size:1.5rem;color:white;text-decoration:none;margin-bottom:0.5rem;display:inline-block}
+.footer-logo span{color:var(--lilac)}
+.social-links{display:flex;gap:0.7rem;margin-top:1rem;margin-bottom:2rem}
+.social-link{width:38px;height:38px;border:1px solid rgba(255,255,255,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.5);text-decoration:none;transition:border-color 0.2s,color 0.2s}
+.social-link:hover{border-color:var(--lilac);color:var(--lilac)}
+
+@media(max-width:1000px){.page-hero{grid-template-columns:1fr;padding:7rem 1.5rem 3rem}}
+@media(max-width:900px){nav{padding:1rem 1.5rem}.nav-links{display:none}.tab-nav{padding:0 1rem;top:62px}.panel{padding:2.5rem 1.5rem 4rem}footer{padding:2rem 1.5rem}.hero-pick{grid-template-columns:1fr;padding:1.6rem}}
+
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;z-index:101}
+.nav-hamburger span{display:block;width:22px;height:2px;background:var(--indigo);border-radius:2px;transition:transform 0.3s,opacity 0.3s}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav{display:none;position:fixed;top:62px;left:0;right:0;background:rgba(253,248,255,0.97);backdrop-filter:blur(12px);z-index:99;border-bottom:1px solid rgba(165,158,246,0.2);padding:0.5rem 0;box-shadow:0 8px 24px rgba(61,43,107,0.08)}
+.mobile-nav.open{display:block}
+.mobile-nav ul{list-style:none;padding:0;margin:0}
+.mobile-nav ul li a{display:block;padding:0.85rem 2rem;font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo);text-decoration:none;opacity:0.7;transition:background 0.15s,opacity 0.15s;border-bottom:1px solid rgba(165,158,246,0.08)}
+.mobile-nav ul li a:hover,.mobile-nav ul li a.active{background:var(--ghost);opacity:1}
+.mobile-nav .mobile-cta{color:var(--periwinkle)!important;opacity:1!important;font-weight:500}
+@media(max-width:900px){.nav-hamburger{display:flex}}
+
+.shooting-star{position:fixed;width:130px;height:2px;z-index:50;pointer-events:none;opacity:0;border-radius:99px;background:linear-gradient(90deg,rgba(109,94,196,0),rgba(139,111,208,.85) 55%,#fff);filter:drop-shadow(0 0 6px rgba(165,158,246,.85))}
+.shooting-star::after{content:'';position:absolute;right:-3px;top:-2.5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(216,167,255,.95)}
+::selection{background:rgba(216,167,255,.5);color:var(--deep-indigo)}
+html{scroll-padding-top:8rem}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:focus-visible{outline:2px solid var(--periwinkle);outline-offset:3px;border-radius:4px}
+@media (hover:none),(pointer:coarse){body,body *{cursor:auto!important}.cursor,.cursor-trail{display:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.cursor,.cursor-trail,.shooting-star{display:none!important}.fade-up{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"><svg viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#D8A7FF" stroke="#A59EF6" stroke-width="0.5"/></svg></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+<nav>
+  <a href="index.html" class="nav-logo">Moonlit <span>Mari</span></a>
+  <ul class="nav-links">
+    <li><a href="gallery.html">Portfolio</a></li>
+    <li><a href="videos.html">Videos</a></li>
+    <li><a href="panels.html">Panels</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="links.html">Shop Links</a></li>
+    <li><a href="amazon-picks.html">Amazon Picks</a></li>
+    <li><a href="deals.html" class="active">Holiday Deals</a></li>
+    <li><a href="amongst-the-stars.html">Moon Crew</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="epk.html">Media Kit</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="nav-hamburger" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <ul>
+    <li><a href="gallery.html">Portfolio</a></li>
+    <li><a href="videos.html">Videos</a></li>
+    <li><a href="panels.html">Panels</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="links.html">Shop Links</a></li>
+    <li><a href="amazon-picks.html">Amazon Picks</a></li>
+    <li><a href="deals.html">Holiday Deals</a></li>
+    <li><a href="amongst-the-stars.html">Moon Crew</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="epk.html">Media Kit</a></li>
+    <li><a href="contact.html" class="mobile-cta">Contact</a></li>
+  </ul>
+</div>
+
+<section class="page-hero">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div>
+  <div class="hero-sparkles" aria-hidden="true"></div>
+  <div class="hero-text">
+    <p class="page-eyebrow fade-up">Holiday 2026 · Deals &amp; gift guides</p>
+    <h1 class="page-title fade-up">Deals so sweet <em>you can taste them</em></h1>
+    <p class="page-sub fade-up">Every Black Friday and Cyber Week sale I could find from the shops we actually use — fabric, foam, tools and con-ready beauty — plus gift guides for every stardust on your list. Countdowns update live, so you always know what's ending first.</p>
+    <div class="disclosure fade-up d2"><span>✦</span><span><strong>Transparency note:</strong> some links (like Mood, Kiki Textiles, Oliso and Amazon) are affiliate links. As an Amazon Associate I earn from qualifying purchases, so I may earn a small commission at no extra cost to you. Prices and codes change fast during the holidays — always double-check at checkout.</span></div>
+    <span class="checked fade-up d2" id="checked"></span>
+  </div>
+  <div class="hero-visual fade-up d1">
+    <div class="hero-photo">
+      <img src="images/deals-hero.jpg" onerror="this.closest('.hero-photo').style.display='none'" alt="Mari at Magic Kingdom in a Short n' Sweet tee and pink sunglasses, holding a churro" width="900" height="1350" decoding="async" fetchpriority="high">
+      <span class="photo-badge">Taste-tested ✦</span>
+    </div>
+    <div class="hero-card" aria-live="polite">
+      <p class="hc-label">Ending soonest</p>
+      <div id="soonest"></div>
+    </div>
+  </div>
+</section>
+
+<div class="tab-nav" role="tablist">
+  <button class="tab-btn" data-tab="deals" role="tab">Deals Tracker</button>
+  <button class="tab-btn" data-tab="stocking" role="tab">Stocking Stuffers</button>
+  <button class="tab-btn" data-tab="beauty" role="tab">Con-Ready Beauty</button>
+  <button class="tab-btn" data-tab="big-gifts" role="tab">Big Gifts</button>
+  <button class="tab-btn" data-tab="machines" role="tab">Machine Price Check</button>
+</div>
+
+<section class="panel" id="panel-deals">
+  <div class="section-intro">
+    <p class="section-tag">The live tracker</p>
+    <h2 class="section-title">Where the <em>real deals</em> are</h2>
+    <p>Sorted with the ones ending soonest first. Tap a code to copy it. Shops with no sale but a standing perk are at the end, so you still know where free shipping lives.</p>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter deals"></div>
+  <div class="deal-grid" id="deals"></div>
+</section>
+
+<section class="panel" id="panel-stocking">
+  <div class="section-intro">
+    <p class="section-tag">All under $30</p>
+    <h2 class="section-title">Stocking stuffers for <em>cosplayers &amp; crafters</em></h2>
+    <p>Small gifts they'll actually use every week, plus a few kitschy ones because sushi push pins are a personality trait.</p>
+  </div>
+  <div id="g-stocking"></div>
+</section>
+
+<section class="panel" id="panel-beauty">
+  <div class="section-intro">
+    <p class="section-tag">For 12-hour con days</p>
+    <h2 class="section-title">Con-ready <em>beauty</em></h2>
+    <p>Makeup that survives the con floor and skincare for after the wig cap and character makeup come off.</p>
+  </div>
+  <div id="g-beauty"></div>
+</section>
+
+<section class="panel" id="panel-big-gifts">
+  <div class="section-intro">
+    <p class="section-tag">Level up the workshop</p>
+    <h2 class="section-title">The <em>big gifts</em></h2>
+    <p>The upgrades that change how someone builds: irons, cutters and the books that teach the next skill.</p>
+  </div>
+  <div id="g-big"></div>
+</section>
+
+<section class="panel" id="panel-machines">
+  <div class="section-intro">
+    <p class="section-tag">Same machine, best price</p>
+    <h2 class="section-title">Machine <em>price check</em></h2>
+    <p>The best beginner sewing machine, embroidery machine and serger from Brother, Janome and bernette, with prices from Michaels, Atlanta Sewing Center, Amazon, the brand's own site and anywhere else beating them. The lowest price I could verify gets the ✦.</p>
+  </div>
+  <div id="cmp"></div>
+  <p class="cmp-foot">Prices checked November 27, 2026 and they move fast this week. Amazon prices change hourly, so those say "Check today's price". bernette is sold through dealers like Atlanta Sewing Center, where you can test-drive before you buy and usually get new-owner classes.</p>
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">Moonlit <span>Mari</span></a>
+  <div class="social-links">
+    <a href="https://www.instagram.com/moonlit.mari/" class="social-link" target="_blank" rel="noopener" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+    <a href="https://www.tiktok.com/@moonlit.mari" class="social-link" target="_blank" rel="noopener" title="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg></a>
+    <a href="https://www.youtube.com/@MoonlitMari/" class="social-link" target="_blank" rel="noopener" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 00.5 6.19C0 8.04 0 12 0 12s0 3.96.5 5.81a3.02 3.02 0 002.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 002.12-2.14C24 15.96 24 12 24 12s0-3.96-.5-5.81zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg></a>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Moonlit Mari. All rights reserved.</span>
+    <span>Be your fullest self · Made of star stuff · Welcome home, stardust</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ═══ EDIT HERE: update deals and gifts each season ═══
+   end: ISO date-time the deal ends (null = no end date posted)
+   perk: true = no sale, just a standing perk                     */
+const LAST_CHECKED = "November 27, 2026";
+const CATS = [
+  {id:"fabric",name:"Fabric"},{id:"foam",name:"Foam & Props"},{id:"wigs",name:"Wigs"},{id:"tools",name:"Tools"},
+  {id:"machines",name:"Sewing Machines"},{id:"patterns",name:"Patterns"},{id:"beauty",name:"Beauty"},
+  {id:"amazon",name:"Amazon Finds"},{id:"perks",name:"Perks"}
+];
+const DEALS = [
+  {store:"Ulta",cat:"beauty",head:"$10 off $50 + gift sets up to 30% off",note:"Code works in store and online, but not on the Black Friday deals themselves. Black Friday deals are up to 50% off with no end date posted.",code:"THANKS",end:"2026-11-28T23:59:00-05:00",url:"https://www.ulta.com/"},
+  {store:"Mood Fabrics",cat:"fabric",head:"20% off sitewide",note:"Online and at the Atlanta showroom. Excludes the sale section, Yaya Han, dress forms and sewing machines.",end:"2026-11-29T23:59:00-08:00",url:"https://www.awin1.com/cread.php?awinmid=53817&awinaffid=2885375"},
+  {store:"Michaels",cat:"foam",head:"40% off all regular-price purchases",note:"Online only, exclusions apply. Great for craft foam, foam clay, mats and notions. Cyber Week sale runs Nov 30 – Dec 5.",code:"CYBER40NOW",end:"2026-11-29T23:59:00-05:00",url:"https://www.michaels.com/"},
+  {store:"Spandex World",cat:"fabric",head:"15% off your whole order",note:"Items already on sale don't count.",code:"BLACK26",end:"2026-11-30T23:59:00-05:00",url:"https://www.spandexworld.com/"},
+  {store:"Fabric Wholesale Direct",cat:"fabric",head:"Up to 30% off + free gifts",note:"Black Friday fabrics marked 15%, 20% or 30% off.",end:"2026-11-28T23:59:00-05:00",url:"https://fabricwholesaledirect.com/pages/black-friday-sale-2026"},
+  {store:"Lumin's Workshop",cat:"foam",head:"25% off foam, foam clay & paints",note:"Also bevels, dowels and scales. Applied automatically at checkout.",end:"2026-11-30T23:59:00-05:00",url:"https://www.luminsworkshop.com/collections/black-friday-2026"},
+  {store:"Cosplay Supplies",cat:"foam",head:"20% off Worbla",note:"Worbla Finest Art Medium and Deco Art 4oz, applied in cart.",end:null,url:"https://www.cosplaysupplies.com/"},
+  {store:"Cricut",cat:"tools",head:"50% off materials & accessories",note:"Up to $70 off machines, $100 off the Explore 5 bundle. The 50% excludes machines, bundles and products launched in the last 90 days.",end:null,url:"https://cricut.com/en-us/"},
+  {store:"Kamui Cosplay",cat:"patterns",head:"Pattern packs ~20% off",note:"Foam Sword Pattern Collection $19.17 (was $23.96), Leg Armor Collection 2 $22.37.",end:null,url:"https://www.kamuicosplay.com/"},
+  {store:"Simplicity & McCall's",cat:"patterns",head:"Patterns from $3.99",note:"New Look $3.99, McCall's and Butterick $4.99. Free U.S. shipping over $75.",end:null,url:"https://simplicity.com/"},
+  {store:"NYX Professional Makeup",cat:"beauty",head:"15% off sitewide",note:"Plus the Gingerbaddie palette for $10 (was $20).",end:null,url:"https://www.nyxcosmetics.com/promotions.html"},
+  {store:"Bubble Skincare",cat:"beauty",head:"Black Friday collection",note:"Deep Dive $18, Plus One $19, Moon Walk and First Class $17. Check the discount in your cart.",end:"2026-11-30T23:59:00-05:00",url:"https://hellobubble.com/collections/50-off-black-friday"},
+  {store:"The Foamory",cat:"perks",perk:true,head:"Free shipping on all US orders",note:"No Black Friday sale posted.",end:null,url:"https://thefoamory.com"},
+  {store:"The Cosplay Pros",cat:"perks",perk:true,head:"10% off with email signup",note:"No Black Friday sale posted.",end:null,url:"https://thecosplaypros.com"},
+  {store:"Surebonder",cat:"foam",head:"30% off for Black Friday",note:"Glue guns, glue sticks and more — stock up for build season.",end:"2026-11-29T23:59:00-05:00",url:"https://www.surebonder.com"},
+  {store:"Oliso",cat:"perks",perk:true,head:"Free shipping on $50+",note:"No Black Friday sale posted.",end:null,url:"https://www.oliso.com?aff=208"},
+  {store:"Epic Cosplay Wigs",cat:"wigs",head:"20% off everything or BOGO 50% off",note:"20% off with EPICBF2026, or buy one get one 50% off with EPICBOGO2026. Codes don't stack.",code:"EPICBF2026",end:"2026-11-30T23:59:00-08:00",url:"https://www.epiccosplay.com/blogs/wig-tips/black-friday-2026"},
+  {store:"Arda Wigs",cat:"wigs",head:"15% off all items",note:"In-stock and backorderable items. Excludes gift certificates; can't combine with other discounts.",code:"BLACKFRIDAY",end:"2026-11-27T23:59:00-07:00",url:"https://www.arda-wigs.com/blogs/news/black-friday-2026"},
+  {store:"Wig Is Fashion",cat:"wigs",head:"Black Friday wig & beard deals",note:"Discounts vary by wig (e.g. a pastel blue wavy wig at $32, was $50). Runs Nov 16–30.",end:"2026-11-30T23:59:00-05:00",url:"https://www.wigisfashion.com/"},
+  {store:"Sallie Tomato",cat:"fabric",head:"20% off, 30% off $100+, 40% off $250+",note:"Faux leather, cork, vinyl, hardware kits and bag patterns. BFSALE20 sitewide, BFSALE30 on $100+, BFSALE40 + free US shipping on $250+.",code:"BFSALE20",end:"2026-11-30T23:59:00-05:00",url:"https://sallietomato.com/pages/cosplay-supplies"},
+  {store:"Kiki Textiles",cat:"fabric",head:"Christmas sale up to 30% off",note:"Plus up to 40% off the Fabric Goldmine collection this week.",end:null,url:"https://www.kikitextiles.com/discount/IKJO?rs_ref=mMCuyk8u"},
+  {store:"ColourPop",cat:"beauty",head:"30% off sitewide + Cyber Deals",note:"No code needed. 40% off collabs, 50% off mega palettes, vaults and full sets, $9 9-pan palettes, $10 trios, plus a $49 holiday mystery box while it lasts.",end:"2026-12-02T23:59:00-08:00",url:"https://colourpop.com/"},
+  {store:"Mehron Makeup",cat:"beauty",head:"20% off sitewide + free gift",note:"The pro character-makeup brand — CreamBlend sticks, Paradise AQ, setting powder.",code:"SPOOKYSAVINGS",end:"2026-11-30T23:59:00-05:00",url:"https://www.mehron.com/"},
+  {store:"Famoré (via 123Stitch)",cat:"tools",head:"Famoré scissors on sale",note:"Select Famoré shears about 20% off, like the 4.5\" duck bill applique scissors at $12.80 (was $16).",end:null,url:"https://www.123stitch.com/m/Scissors-from-Famore-Cutlery"},
+  {store:"Coscom Cosplay Supplies",cat:"foam",check:true,head:"15% off 3+ EVA foam sheets",note:"Code EVA3 for foam, or 5% off everything with Chaos.Cos. Ongoing offers, not a Black Friday sale.",code:"EVA3",end:null,url:"https://coscomcosplaysupplies.com/"},
+  {store:"Brother",cat:"machines",perk:true,head:"Free shipping through Dec 14",note:"No machine prices posted in the sale — check their Deals page for sewing and embroidery machines.",end:null,url:"https://www.brother-usa.com/"},
+  {store:"Janome",cat:"machines",perk:true,head:"Ask your local dealer",note:"No online sale posted; Janome deals run through authorized dealers.",end:null,url:"https://www.janome.com/"},
+  {store:"bernette",cat:"machines",perk:true,head:"Ask your local dealer",note:"No online sale posted; check the store locator for dealer offers.",end:null,url:"https://www.bernette.com/"},
+  {store:"Silk Baron",cat:"fabric",perk:true,head:"Free shipping on any fabric & swatches",note:"No Black Friday sale posted. 200+ colors of dupioni silk for gowns.",end:null,url:"https://www.silkbaron.com/"},
+  {store:"Wawak",cat:"perks",perk:true,head:"Everyday low notion prices",note:"No Black Friday sale posted, but still my go-to for snips and notions.",end:null,url:"https://www.wawak.com"},
+  {store:"Amazon",cat:"amazon",check:true,head:"Grommet press",note:"Hand press with die sets for corsets, banners and lace-up builds. Prices change daily during Black Friday week — check the deal tag.",end:null,url:"https://link.amazon/B0bZsrkr1"},
+  {store:"Amazon",cat:"amazon",check:true,head:"Singer adjustable dress form",note:"Dial-adjustable form so one dummy fits every build. Prices change daily during Black Friday week — check the deal tag.",end:null,url:"https://link.amazon/B0crgvHcC"},
+  {store:"Amazon",cat:"amazon",check:true,head:"Hair cutting & thinning shears kit",note:"For trimming and thinning wig bangs and layers. Prices change daily during Black Friday week — check the deal tag.",end:null,url:"https://link.amazon/B08ngJTN1"},
+  {store:"Amazon",cat:"amazon",check:true,head:"Conair handheld garment steamer",note:"My con-suitcase steamer for wrinkles and wig touch-ups. Prices change daily during Black Friday week — check the deal tag.",end:null,url:"https://link.amazon/B0c97b22s"},
+  {store:"Amazon",cat:"amazon",check:true,head:"Serger / overlock machine",note:"Clean, stretchy seams for spandex and knits. Prices change daily during Black Friday week — check the deal tag.",end:null,url:"https://www.amazon.com/s?k=serger+overlock+sewing+machine&tag=moonlitmari01-20"},
+  {store:"Amazon",cat:"amazon",check:true,head:"DJI Osmo Pocket 3 Creator Combo",note:"My vlogging camera for con days. Prices change daily during Black Friday week — check the deal tag.",end:null,url:"https://www.amazon.com/dp/B0DVH8P2MJ?tag=moonlitmari01-20"},
+  {store:"Amazon",cat:"amazon",check:true,head:"DJI Osmo Nano",note:"A tiny wearable camera for POV con footage. Prices change daily during Black Friday week — check the deal tag.",end:null,url:"https://www.amazon.com/dp/B0H1C4XT2Y?tag=moonlitmari01-20"},
+  {store:"Amazon",cat:"amazon",check:true,head:"JISULIFE portable handheld fan",note:"Survival gear for hot con floors and theme parks. Prices change daily during Black Friday week — check the deal tag.",end:null,url:"https://www.amazon.com/dp/B0CRDSSRHG?tag=moonlitmari01-20"},
+  {store:"Amazon",cat:"amazon",check:true,head:"Hair crimper",note:"For textured anime and 80s wig styles. Prices change daily during Black Friday week — check the deal tag.",end:null,url:"https://www.amazon.com/s?k=hair+crimper+wig+safe&tag=moonlitmari01-20"},
+  {store:"Amazon",cat:"amazon",check:true,head:"Curling iron",note:"Low-heat setting for styling heat-resistant wigs. Prices change daily during Black Friday week — check the deal tag.",end:null,url:"https://www.amazon.com/s?k=curling+iron+adjustable+low+heat&tag=moonlitmari01-20"}
+];
+const C = {sew:"linear-gradient(90deg,#ffc8ea,#d6367a)",foam:"linear-gradient(90deg,#d8a7ff,#8b3fcf)",tool:"linear-gradient(90deg,#ffd6a0,#e8922a)",beauty:"linear-gradient(90deg,#f9c5d1,#d64474)",fun:"linear-gradient(90deg,#c5deff,#3a7bd5)",big:"linear-gradient(90deg,#a59ef6,#2a1d4d)"};
+const G = (shop,name,price,why,url,c)=>({shop,name,price,why,url,c});
+const STOCKING = {
+  hero:{tag:"The $6 secret",name:"NYX Jumbo Eye Pencil in Milk",price:"$5.99",why:"White on the waterline for big anime eyes, a base that keeps bright shadow true to the character, and an inner-corner highlight for photos. Pair it with a jumbo-size sharpener — it won't fit a standard one.",url:"https://www.target.com/p/nyx-professional-174-makeup-jumbo-eye-pencil-milk-0-18oz/-/A-14582476",shop:"Target"},
+  groups:[
+    {title:"For the <em>sewist</em>",items:[
+      G("Wawak","Easy Kut thread snips","About $8","The snips that live next to every sewing machine — and always go missing.","https://www.wawak.com",C.sew),
+      G("Oliso","Yaya Han pressing cloth","$25","Protects foam, vinyl and prints from the iron.","https://www.oliso.com?aff=208",C.sew),
+      G("Oliso","Wool MultiMat pressing mat","$28","A portable pressing station for a hotel-room desk.","https://www.oliso.com?aff=208",C.sew),
+      G("The Cosplay Pros","Aleene's Fabric Fusion Tape","$9.99","No-sew hems for emergency fixes on the con floor.","https://thecosplaypros.com",C.sew)]},
+    {title:"For the <em>foam builder</em>",items:[
+      G("Lumin's Workshop","Ultra Light Foam Clay, 300g","$19.95","Seams, sculpted details and mold pressing. 25% off for Black Friday.","https://www.luminsworkshop.com/collections/black-friday-2026",C.foam),
+      G("The Cosplay Pros","Contact cement, 3-pack","$9.99","The glue every foam builder runs out of mid-build.","https://thecosplaypros.com",C.foam),
+      G("Surebonder","Mini high-temp glue gun","$18.99","A detail gun for trims, gems and tiny repairs.","https://hobbylobby.com/floral-wedding/floral-supplies/wire-tools/mini-high-temp-glue-gun/p/81021974",C.foam),
+      G("Cricut","Basic Tool Set","$13.49 (was $26.99)","Weeder, tweezers, scraper and scissors for vinyl and iron-on details.","https://cricut.com/en-us/tools-accessories/handheld-tools/basic-tool-set/2006695.html",C.tool)]},
+    {title:"For the <em>learner</em>",items:[
+      G("Kamui Cosplay","The Book of Foam Armor (PDF)","$7.99","Beginner-friendly foam armor from patterning to painting.","https://www.kamuicosplay.com/books",C.tool),
+      G("Kamui Cosplay","Foam Sword Pattern Collection","$19.17","Four sword designs in one pack, on sale.","https://www.kamuicosplay.com/",C.tool),
+      G("Kamui Cosplay","Single foam patterns","From $2.99","Bracers, collars and helmets — an easy digital gift.","https://www.kamuicosplay.com/",C.tool),
+      G("Oliso","Project iron carry bag","$20","Makes a mini iron con-travel ready.","https://www.oliso.com?aff=208",C.tool)]},
+    {title:"The <em>kitschy</em> ones",items:[
+      G("Giant Robot","Maki Tacks sushi push pins","$11","Pin patterns to a corkboard with tiny maki.","https://giantrobot.com",C.fun),
+      G("World Market","Iwako sushi puzzle erasers","About $12","For pencil pattern drafts, obviously.","https://www.worldmarket.com",C.fun),
+      G("Snuggly Monkey","Audrey Jeanne x Bohin cat tape measure","Under $25","A cat tape measure for the cat-loving sewist.","https://www.snugglymonkey.com/collections/gifts-under-25",C.fun)]}
+  ],
+  total:"<strong>Fill a whole stocking for about $100:</strong> Cricut tool set + Book of Foam Armor + foam clay + contact cement + Wawak snips + Oliso carry bag + sushi push pins + sushi erasers."
+};
+const BEAUTY = {
+  hero:STOCKING.hero,
+  groups:[
+    {title:"Lock it <em>in</em>",items:[
+      G("NYX","Marshmellow Prep & Set Duo","$22","Primer and setting spray so face paint survives the con floor.","https://www.nyxcosmetics.com/",C.beauty),
+      G("Ulta","Urban Decay 24/7 Glide-On Eyeliner","$13.80 (was $23)","Waterproof liner that holds under con lights.","https://www.ulta.com/",C.beauty),
+      G("NYX","Holiday Gingerbaddie Palette","$10 (was $20)","Mattes, shimmers and metallics for character eye looks.","https://www.nyxcosmetics.com/holiday/",C.beauty)]},
+    {title:"Post-con <em>skincare</em>",items:[
+      G("Bubble","First Class cleanser","$17","Gentle first cleanse after heavy character makeup.","https://hellobubble.com/collections/50-off-black-friday",C.fun),
+      G("Bubble","Plus One moisturizer","$19","Hydration for skin that spent the day under a wig cap.","https://hellobubble.com/collections/50-off-black-friday",C.fun),
+      G("Bubble","Moon Walk","$17","An easy add-on to round out the routine.","https://hellobubble.com/collections/50-off-black-friday",C.fun)]},
+    {title:"Minis for the <em>con bag</em>",items:[
+      G("Ulta","JoyBright 12 Days of Beauty","$11 (was $22)","Mini products to try between cons.","https://www.ulta.com/",C.foam),
+      G("Ulta","Beauty Finds Festive Scent Favorites","$17 (was $34)","Travel-size scents for the con bag.","https://www.ulta.com/",C.foam),
+      G("Ulta","OUAI Get On Your Merry OUAI Kit","$39","A splurge: hair care to recover after a wig day.","https://www.ulta.com/",C.foam)]}
+  ]
+};
+const BIG = {
+  groups:[
+    {title:"Press &amp; <em>cut</em>",items:[
+      G("Oliso","Yaya Han ProPlus smart iron","$220","The auto-lift iron I swear by — walk away mid-press and your fabric is safe.","https://www.oliso.com?aff=208",C.big),
+      G("Oliso","M3Pro Yaya Han project iron","$85","A mini iron for curves, seams and con repairs.","https://www.oliso.com?aff=208",C.big),
+      G("Cricut","Cricut Joy 2","$99","A starter cutter for vinyl, stencils and HTV details.","https://cricut.com/en-us/",C.tool),
+      G("Cricut","Explore 5 bundle","$100 off","A full-size cutter for pattern pieces and decals.","https://cricut.com/en-us/",C.tool)]},
+    {title:"Build &amp; <em>learn</em>",items:[
+      G("The Cosplay Pros","Cos-Tools Circle Cutter","$58","Perfect foam circles for gauntlets, shields and rivets.","https://thecosplaypros.com",C.foam),
+      G("Surebonder","Cordless high-temp glue gun, 60W","About $32","Cordless, so no tripping over cords at the build table.","https://www.surebonder.com",C.foam),
+      G("Kamui Cosplay","Make-your-own book bundle","From $59.99","Up to 16 books: foam, sewing, LEDs, 3D printing, photography.","https://www.kamuicosplay.com/books",C.sew),
+      G("Mood Fabrics","Fabric gift card","Any amount","Let them pick the fabric for their next big build.","https://www.awin1.com/cread.php?awinmid=53817&awinaffid=2885375",C.sew)]}
+  ]
+};
+/* ═══ end of editable data ═══ */
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const SOON_MS=48*3600e3;
+let filter="all";
+document.getElementById("checked").textContent="Prices last checked "+LAST_CHECKED;
+
+function left(end){
+  if(!end) return null;
+  return new Date(end).getTime()-Date.now();
+}
+function fmt(ms){
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  return d>0?`${d}d ${h}h left`:h>0?`${h}h ${m}m left`:`${m}m left`;
+}
+function badge(x){
+  if(x.perk) return `<span class="badge b-perk">${x.cat==="machines"?"No sale posted":"Standing perk"}</span>`;
+  if(x.check) return `<span class="badge b-check">${x.store==="Amazon"?"Check today's price":"Ongoing offer"}</span>`;
+  const ms=left(x.end);
+  if(ms===null) return `<span class="badge b-open">No end date posted</span>`;
+  if(ms<=0) return `<span class="badge b-ended">Ended</span>`;
+  return `<span class="badge ${ms<SOON_MS?"b-soon":"b-open"}">${fmt(ms)}</span>`;
+}
+function rank(x){
+  if(x.perk) return 4e15;
+  if(x.check) return 3.5e15;
+  const ms=left(x.end);
+  if(ms===null) return 3e15;
+  return ms<=0?5e15:ms;
+}
+function renderChips(){
+  const all=[{id:"all",name:"Everything",n:DEALS.length},...CATS.map(c=>({...c,n:DEALS.filter(d=>d.cat===c.id).length}))];
+  $("chips").innerHTML=all.map(c=>`<button type="button" class="chip" data-f="${c.id}" aria-pressed="${filter===c.id}">${esc(c.name)}<span>${c.n}</span></button>`).join("");
+}
+function renderDeals(){
+  const list=DEALS.filter(d=>filter==="all"||d.cat===filter).sort((a,b)=>rank(a)-rank(b));
+  $("deals").innerHTML=list.length?list.map(d=>{
+    const ms=left(d.end),ended=ms!==null&&ms<=0;
+    const cat=CATS.find(c=>c.id===d.cat)?.name||"";
+    return `<article class="deal${d.perk?" perk":""}${ended?" ended":""}">
+      <div class="deal-top"><span class="deal-cat">${esc(cat)}</span>${badge(d)}</div>
+      <p class="deal-store">${esc(d.store)}</p>
+      <p class="deal-head">${esc(d.head)}</p>
+      <p class="deal-note">${esc(d.note)}</p>
+      <div class="deal-actions">
+        ${d.code?`<button type="button" class="code" data-code="${esc(d.code)}" aria-label="Copy code ${esc(d.code)}">${esc(d.code)} ⧉</button>`:""}
+        <a class="btn" href="${esc(d.url)}" target="_blank" rel="sponsored nofollow noopener">${d.perk?"Visit shop":d.store==="Amazon"?"See on Amazon":"Shop the sale"}</a>
+      </div></article>`;
+  }).join(""):`<p class="empty">Nothing here right now, stardust.</p>`;
+}
+function renderSoonest(){
+  const live=DEALS.filter(d=>!d.perk&&left(d.end)>0).sort((a,b)=>left(a.end)-left(b.end)).slice(0,4);
+  $("soonest").innerHTML=live.length?live.map(d=>`<div class="hc-row"><div><p class="hc-store">${esc(d.store)}</p><p class="hc-deal">${esc(d.head)}${d.code?" · "+esc(d.code):""}</p></div><span class="hc-time">${fmt(left(d.end))}</span></div>`).join("")
+    :`<p class="hc-deal">The timed deals have wrapped — browse the gift guides below.</p>`;
+}
+function giftCard(g){
+  return `<article class="gift" style="--c:${g.c}">
+    <span class="gift-shop">${esc(g.shop)}</span>
+    <p class="gift-name">${esc(g.name)}</p>
+    <p class="gift-price">${esc(g.price)}</p>
+    <p class="gift-why">${esc(g.why)}</p>
+    <a class="btn" href="${esc(g.url)}" target="_blank" rel="sponsored nofollow noopener">Shop</a></article>`;
+}
+function renderGuide(el,guide){
+  const h=guide.hero;
+  $(el).innerHTML=(h?`<div class="hero-pick"><div><p class="hp-tag">${esc(h.tag)}</p><h3>${esc(h.name)}</h3><p>${esc(h.why)}</p><a class="btn" href="${esc(h.url)}" target="_blank" rel="sponsored nofollow noopener">Shop at ${esc(h.shop)}</a></div><p class="price">${esc(h.price)}</p></div>`:"")
+    +guide.groups.map(g=>`<h3 class="subhead">${g.title}</h3><div class="gift-grid">${g.items.map(giftCard).join("")}</div>`).join("")
+    +(guide.total?`<div class="total">${guide.total}</div>`:"")
+    +`<p class="fine">Prices were checked ${esc(LAST_CHECKED)} and can change, especially once holiday sales end. Some links are affiliate links.</p>`;
+}
+
+/* TABS with shareable #links (e.g. moonlitmari.com/deals.html#stocking) */
+
+/* MACHINE PRICE CHECK — price:null shows a label instead of a number */
+const AMZ=a=>`https://www.amazon.com/dp/${a}?tag=moonlitmari01-20`;
+const AMZS=q=>`https://www.amazon.com/s?k=${encodeURIComponent(q)}&tag=moonlitmari01-20`;
+const ASC_CALL="Online shows out of stock — call Duluth 770.622.1880 or Marietta 770.428.5522 to test-drive";
+const MACHINES=[
+ {title:"Beginner sewing machines",blurb:"Your first machine for garments, cosplay basics and quilting.",items:[
+  {brand:"Brother",model:"CS7000X",reg:279.99,why:"70 stitches, auto needle threader, wide table and 10 feet in the box. The most-recommended starter machine for a reason.",rows:[
+   {store:"Newegg",price:244.99,note:"$279.99 minus $35 with code BFEF167",url:"https://www.newegg.com/Black-Friday-Sale/EventSaleStore/ID-42?N=101705384"},
+   {store:"Brother",price:279.99,note:"Brand site, direct warranty",url:"https://www.brother-usa.com/p/sewing-embroidery/CS7000X"},
+   {store:"Michaels",price:null,label:"Check price",note:"Listed online",url:"https://www.michaels.com/product/brother-cs7000x-computerized-sewing-and-quilting-machine-179775025381212182"},
+   {store:"Amazon",price:null,label:"Check today's price",url:AMZ("B08BH5GTNC")}]},
+  {brand:"Janome",model:"2212",reg:269,why:"Simple dial machine with a sturdy build and 12 stitches. No screens, nothing to break, perfect for learning.",rows:[
+   {store:"Walmart",price:189,note:"Black Friday, was $217",url:"https://www.walmart.com/ip/Janome-2212-Sewing-Machine/36385503"},
+   {store:"Best Buy",price:189,note:"Sold & shipped by World Weidner",url:"https://www.bestbuy.com/product/janome-2212-front-loading-sewing-machine/JXKV26PSSQ"},
+   {store:"Amazon",price:217,note:"Free shipping",url:AMZ("B003Y5CEJS")},
+   {store:"Janome",price:null,label:"$269 list",note:"Sold through dealers",url:"https://www.janome.com/product/2212/"}]},
+  {brand:"bernette",model:"b35",reg:529,why:"Bernina's beginner line. Mechanical, easy to learn, and the dealer support is the real perk.",rows:[
+   {store:"Atlanta Sewing Center",price:null,label:"Call",note:ASC_CALL,url:"https://www.atlantasewing.com/shop/c/p/BERNETTE-35-x26852896.htm"},
+   {store:"Authorized dealers",price:399,note:"Same price at most bernette dealers",url:"https://villagesewing.com/collections/bernette"},
+   {store:"Amazon",price:null,label:"Check today's price",url:AMZS("bernette b35 sewing machine")}],
+   extra:'✦ Cosplay upgrade: the <a href="https://sewitup.com/collections/bernette-machines" target="_blank" rel="noopener">bernette b38 Yaya Han Edition</a> is $1,349 at Sew It Up.'}]},
+ {title:"Embroidery machines",blurb:"For patches, logos, monograms and tiny details on props and costumes.",items:[
+  {brand:"Brother",model:"SE700",reg:579.99,why:"Sewing and embroidery in one, with a 4×4\" hoop, 103 stitches, 135 designs and wireless design transfer. The easiest way to start.",rows:[
+   {store:"Brother",price:499.99,note:"$80 off, brand site",url:"https://www.brother-usa.com/p/sewing-embroidery/SE700"},
+   {store:"Michaels",price:499.99,note:"Black Friday ad price, sold by Swing Design",url:"https://www.michaels.com/product/brother-se700-embroidery-sewing-machine-330092321833648134"},
+   {store:"Amazon",price:null,label:"Check today's price",url:AMZ("B0B8DYP1RN")}]},
+  {brand:"Janome",model:"Memory Craft 100E",reg:1399,why:"Embroidery-only machine with a 5.5×5.5\" field, 274 designs and touchscreen editing. Bigger designs than a starter combo.",rows:[
+   {store:"Cathey's Sewing & Vacuum",price:949,note:"Lowest dealer price found",url:"https://catheys.com/products/janome-memory-craft-100e-embroidery-machine"},
+   {store:"Most Janome dealers",price:1099,note:"Premier Stitching and others",url:"https://www.premierstitching.com/janome-memory-craft-100e-embroidery-machine/"},
+   {store:"Amazon",price:null,label:"Check today's price",url:AMZ("B0FK7F2624")},
+   {store:"Janome",price:null,label:"$1,399 list",note:"See dealer for pricing",url:"https://www.janome.com/product/memory-craft-100e/"}]},
+  {brand:"bernette",model:"b70 DECO",reg:2249,why:"Embroidery-only with a big 6×10\" hoop and a color touchscreen. Pricier, but it grows with you.",rows:[
+   {store:"Atlanta Sewing Center",price:null,label:"Call",note:ASC_CALL,url:"https://www.atlantasewing.com/shop/c/p/BERNETTE-DECO-B70-x41952661.htm"},
+   {store:"Authorized dealers",price:1699,note:"$550 off at most bernette dealers",url:"https://villagesewing.com/collections/bernette"},
+   {store:"Amazon",price:null,label:"Check today's price",url:AMZS("bernette b70 deco embroidery machine")}]}]},
+ {title:"Sergers",blurb:"Clean, stretchy, store-bought-looking seams on spandex, knits and every bodysuit.",items:[
+  {brand:"Brother",model:"1034D / 1034DX",reg:319.99,why:"Twin beginner sergers with the same 3/4-thread setup and color-coded threading. Prices bounce between them, so grab whichever is cheaper.",rows:[
+   {store:"Amazon",price:269.99,note:"1034D, price tracked this week",url:AMZ("B0000CBK1L")},
+   {store:"Brother",price:289.99,note:"1034DX. New is sold out, refurbished available",url:"https://www.brother-usa.com/p/sewing-embroidery/1034DX"},
+   {store:"Michaels",price:null,label:"Check price",url:"https://www.michaels.com/search?q=brother%20serger"}]},
+  {brand:"Janome",model:"8002D",reg:399,why:"Compact, sturdy, and easy to thread. Comes pre-threaded, so you can serge right out of the box.",rows:[
+   {store:"Sewing Machines Plus",price:335,note:"Includes a free bonus kit",url:"https://www.sewingmachinesplus.com/Janome-8002D.php"},
+   {store:"Michaels",price:360,note:"Sold by iShopTops",url:"https://www.michaels.com/product/janome-8002d-serger-machine-408789116386000900"},
+   {store:"Amazon",price:null,label:"Check today's price",url:AMZS("janome 8002d serger")}]},
+  {brand:"bernette",model:"b44 FUNLOCK",reg:899,why:"4-thread serger with easy lower-looper threading and a strong motor for thick costume fabrics.",rows:[
+   {store:"Atlanta Sewing Center",price:null,label:"Call",note:ASC_CALL,url:"https://www.atlantasewing.com/shop/c/p/BERNETTE-44-FUNLOCK-overlock-x26852876.htm"},
+   {store:"Authorized dealers",price:699,note:"$200 off at most bernette dealers",url:"https://villagesewing.com/collections/bernette"},
+   {store:"Amazon",price:null,label:"Check today's price",url:AMZS("bernette b44 funlock serger")}]}]}
+];
+const money=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+function renderMachines(){
+  document.getElementById("cmp").innerHTML=MACHINES.map(g=>`
+  <div class="cmp-group"><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p><div class="cmp-grid">${g.items.map(m=>{
+    const prices=m.rows.filter(r=>r.price!=null).map(r=>r.price);const low=Math.min(...prices);
+    const bestRow=m.rows.find(r=>r.price===low);
+    return `<article class="cmp-card"><span class="cmp-brand">${esc(m.brand)}</span><h4>${esc(m.model)}</h4><p class="cmp-why">${esc(m.why)}</p>
+    <ul class="cmp-rows">${m.rows.map(r=>{const best=r.price===low;return `<li class="cmp-row${best?" best":""}"><a href="${esc(r.url)}" target="_blank" rel="noopener sponsored"><span><span class="cmp-store">${esc(r.store)}</span>${r.note?`<span class="cmp-note">${esc(r.note)}</span>`:""}</span><span class="cmp-price${r.price==null?" muted":""}">${best?'<span class="cmp-best">Best price ✦</span>':""}${r.price==null?esc(r.label):money(r.price)}</span></a></li>`}).join("")}</ul>
+    ${m.extra?`<p class="cmp-extra">${m.extra}</p>`:""}
+    <p class="cmp-sum">Best found: <strong>${money(low)}</strong> at ${esc(bestRow.store)} · ${money(m.reg-low)} under the ${money(m.reg)} list price</p></article>`}).join("")}</div></div>`).join("");
+}
+renderMachines();
+const TABS=["deals","stocking","beauty","big-gifts","machines"];
+function show(id,scroll){
+  if(!TABS.includes(id)) id="deals";
+  document.querySelectorAll(".tab-btn").forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle("active",on);b.setAttribute("aria-selected",on)});
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+id));
+  if(scroll) window.scrollTo({top:document.querySelector(".tab-nav").offsetTop-70,behavior:"smooth"});
+}
+document.querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.tab,true);try{history.replaceState(null,"","#"+b.dataset.tab)}catch(e){}}));
+window.addEventListener("hashchange",()=>show(location.hash.slice(1),true));
+
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.f;renderChips();renderDeals()});
+const toast=$("toast");
+function say(t){toast.textContent=t;toast.classList.add("show");clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove("show"),1800)}
+$("deals").addEventListener("click",async e=>{
+  const b=e.target.closest(".code");if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.code);say("Copied "+b.dataset.code+" ✦")}
+  catch{say("Code: "+b.dataset.code)}
+});
+
+renderChips();renderDeals();renderSoonest();
+renderGuide("g-stocking",STOCKING);renderGuide("g-beauty",BEAUTY);renderGuide("g-big",BIG);
+let startTab="";try{startTab=location.hash.slice(1)}catch(e){}
+show(startTab,TABS.includes(startTab));
+setInterval(()=>{renderDeals();renderSoonest()},60000);
+
+/* site-wide effects (same as other pages) */
+const cursor=$("cursor"),trail=$("cursorTrail");
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY});
+(function animate(){cursor.style.transform=`translate(${mx-14}px,${my-14}px)`;tx+=(mx-tx)*0.12;ty+=(my-ty)*0.12;trail.style.transform=`translate(${tx-20}px,${ty-20}px)`;requestAnimationFrame(animate)})();
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target)}}),{threshold:0.08});
+document.querySelectorAll(".fade-up").forEach(el=>obs.observe(el));
+setTimeout(()=>document.querySelectorAll(".page-hero .fade-up").forEach((el,i)=>setTimeout(()=>el.classList.add("visible"),150+i*100)),50);
+const navToggle=$("navToggle"),mobileNav=$("mobileNav");
+navToggle.addEventListener("click",()=>{navToggle.classList.toggle("open");mobileNav.classList.toggle("open")});
+mobileNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navToggle.classList.remove("open");mobileNav.classList.remove("open")}));
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const star=document.createElement("div");star.className="shooting-star";star.setAttribute("aria-hidden","true");document.body.appendChild(star);
+  const shoot=()=>{const y=6+Math.random()*60,r=Math.random()<0.5,a=r?5+Math.random()*25:150+Math.random()*25,x=r?5+Math.random()*50:45+Math.random()*50,d=30+Math.random()*28;
+    star.style.top=y+"vh";star.style.left=x+"vw";
+    star.animate([{transform:`rotate(${a}deg) translateX(0)`,opacity:0},{opacity:.95,offset:.12},{transform:`rotate(${a}deg) translateX(${d}vw)`,opacity:0}],{duration:900+Math.random()*600,easing:"ease-out"});
+    setTimeout(shoot,5000+Math.random()*10000)};
+  setTimeout(shoot,2000+Math.random()*4000);
+}
+}
+</script>
+</body>
+</html>
