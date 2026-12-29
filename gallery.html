@@ -13,7 +13,6 @@
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="%23A59EF6"/></svg>'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://feeds.behold.so">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -357,7 +356,7 @@ function bindItems() {
 }
 bindItems();
 
-// — Instagram feed via Behold —
+// — Instagram feed, saved by scripts/instagram_feed.py —
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 function igCategory(hashtags) {
@@ -379,7 +378,7 @@ function igTitle(post) {
 }
 
 function igSrc(post) {
-  // Behold's own CDN — stable, no CORS issues, works for images and video thumbnails
+  // Local copies in images/ig/
   return post.sizes?.large?.mediaUrl || post.sizes?.medium?.mediaUrl || post.thumbnailUrl || '';
 }
 
@@ -387,7 +386,7 @@ async function loadInstagram() {
   const grid = document.getElementById('gallery');
   grid.innerHTML = '<p style="column-span:all;text-align:center;padding:3rem;opacity:0.5;font-family:\'Cormorant Garamond\',serif;font-style:italic">Loading from Instagram…</p>';
   try {
-    const res  = await fetch('https://feeds.behold.so/px3w5fz4qGF0YE9v4Yek');
+    const res  = await fetch('data/instagram.json');
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
     const posts = (data.posts || data || []).filter(p => igSrc(p));

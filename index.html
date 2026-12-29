@@ -14,7 +14,6 @@
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="%23A59EF6"/></svg>'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://feeds.behold.so">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1130,7 +1129,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   // Instagram feed preview — 6 most recent posts
   (async function loadIgPreview() {
     try {
-      const res = await fetch('https://feeds.behold.so/px3w5fz4qGF0YE9v4Yek');
+      const res = await fetch('data/instagram.json');
       if (!res.ok) return;
       const data = await res.json();
       const posts = (data.posts || data || [])
@@ -1150,10 +1149,10 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     } catch(e) { /* silently keep gradient placeholders */ }
   })();
 
-  // Moon Crew preview — first 3 posts from Behold feed
+  // Moon Crew preview — first 3 crew posts
   (async function loadCrewPreview() {
     try {
-      const res  = await fetch('https://feeds.behold.so/TDLMpTN1rOvc0tP41H7c');
+      const res  = await fetch('data/moon-crew.json');
       if (!res.ok) return;
       const data = await res.json();
       const posts = (data.posts || data || [])
