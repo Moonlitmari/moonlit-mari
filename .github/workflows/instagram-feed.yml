@@ -1,0 +1,46 @@
+name: Refresh Instagram feeds
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  workflow_dispatch:          # adds the "Run workflow" button
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: instagram-feed
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Fetch posts and images
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
+        run: python3 scripts/instagram_feed.py
+
+      - name: Commit changes and republish the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data images/ig
+          git add -A data images/ig
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Instagram feeds"
+          git pull --rebase
+          git push
+          # Pushes made by a workflow may not trigger a Pages build, so ask for one.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request skipped."
